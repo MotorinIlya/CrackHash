@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
 using Model.Dto;
-using Model.Interfaces;
 using Model.Interfaces.Managers;
 
 namespace Api.Controllers;
@@ -10,7 +9,7 @@ namespace Api.Controllers;
 public class HashController(IHashManager manager) : ControllerBase
 {
     [HttpPost("crack")]
-    public async Task<ActionResult<JobIdDto>> CrackHashCode(HashDto dto)
+    public async Task<ActionResult<JobIdDto>> CrackHashCode([FromBody] HashDto dto)
     {
         return await manager.CreateAndStartTaskAsync(dto);
     }

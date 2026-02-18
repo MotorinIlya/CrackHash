@@ -1,8 +1,8 @@
-using Microsoft.VisualBasic;
+using System.Collections.ObjectModel;
 
 namespace Model.Interfaces.Managers;
 
 public interface IJobManager
 {
-    Task<bool> PatchJob(Collection words);
+    Task<bool> PatchJob(string jobId, Collection<string> words);
 }
