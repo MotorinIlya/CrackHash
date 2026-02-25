@@ -1,4 +1,5 @@
 using Model.Dto;
+using Model.Entities;
 using Model.Interfaces.Managers;
 using Model.Interfaces.Storages;
 
@@ -19,5 +20,10 @@ public class WorkerManager(IWorkerStorage storage) : IWorkerManager
     public Task<bool> UpdateExpiredInWorker(string url, DateTime newExpired)
     {
         return storage.UpdateWorker(url, newExpired);
+    }
+
+    public async Task<List<string>> GetAllWorkers()
+    {
+        return await Task.FromResult(await storage.GetActualWorkers());
     }
 }

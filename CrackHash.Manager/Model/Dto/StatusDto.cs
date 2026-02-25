@@ -1,3 +1,5 @@
+using Model.Entities;
+
 namespace Model.Dto;
 
-public record StatusDto(string Status, string[] Data);
+public record StatusDto(Status Status, string[] Data);

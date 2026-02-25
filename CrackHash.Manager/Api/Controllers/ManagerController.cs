@@ -14,7 +14,7 @@ public class ManagerController(
     [HttpPatch("hash/crack/request")]
     public async Task<IActionResult> PatchJob([FromBody] SchemaResponse response)
     {
-        var status = await jobManager.PatchJob(response.RequestId, response.Answers);
+        var status = await jobManager.PatchJob(response.RequestId, response.Answers, response.PartNumber);
         return status ? Ok() : BadRequest();
     }
 
