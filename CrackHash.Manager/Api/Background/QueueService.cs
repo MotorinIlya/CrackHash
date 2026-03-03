@@ -1,5 +1,4 @@
 using Model.Interfaces.Managers;
-using Model.Interfaces.Storages;
 
 namespace Api.Background;
 
@@ -9,7 +8,9 @@ public class QueueService(ITaskManager manager) : BackgroundService
     {
         while (!stoppingToken.IsCancellationRequested)
         {
-            var status = await manager.TakeTaskAsync();
+            await manager.DeleteAllFinishedTasks();
+            await manager.TryTakeTaskAsync();
+            await Task.Delay(new TimeSpan(10000), stoppingToken);
         }
     }
 }

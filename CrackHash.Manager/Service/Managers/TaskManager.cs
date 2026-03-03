@@ -11,7 +11,7 @@ public class TaskManager(
     IWorkerManager workerManager,
     IWorkerClient workerClient) : ITaskManager
 {
-    public async Task<bool> TakeTaskAsync()
+    public async Task<bool> TryTakeTaskAsync()
     {
         var job = await jobManager.GetJobInWork();
         if (job is null || job.JobStatus != Status.Done)
@@ -33,5 +33,14 @@ public class TaskManager(
         }
         job.JobStatus = Status.InProgress;
         return true;
+    }
+
+    public async Task DeleteAllFinishedTasks()
+    {
+        var job = await jobManager.GetJobInWork();
+        while (job is not null && job.JobStatus == Status.Done)
+        {
+            job = await jobManager.DequeueJob();
+        }
     }
 }

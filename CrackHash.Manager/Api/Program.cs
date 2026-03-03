@@ -1,3 +1,4 @@
+using Api.Background;
 using Api.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);

@@ -16,4 +16,9 @@ public class JobManager(IJobStorage storage) : IJobManager
     {
         return storage.PeekJob();
     }
+
+    public Task<Job?> DequeueJob()
+    {
+        return storage.DequeueJob();
+    }
 }

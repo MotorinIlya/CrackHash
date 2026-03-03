@@ -1,6 +1,14 @@
-var builder = WebApplication.CreateBuilder(args);
-var app = builder.Build();
+using Api.Background;
+using Api.DependencyInjection;
 
-app.MapGet("/", () => "Hello World!");
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddServices(builder.Configuration);
+builder.Services.AddControllers();
+builder.Services.AddHostedService<RegisterService>();
+builder.Services.AddHostedService<CrackHashService>();
+
+var app = builder.Build();
+app.UseRouting();
+app.MapControllers();
 
 app.Run();

@@ -13,6 +13,7 @@ public static class DependencyExtension
     public static IServiceCollection AddServices(this IServiceCollection services, IConfiguration configuration)
     {
         return services
+            .AddHttpClient()
             .AddStorages()
             .AddClients()
             .AddManagers()
@@ -23,11 +24,11 @@ public static class DependencyExtension
     {
         return services
             .AddScoped<IHashManager, HashManager>()
-            .AddScoped<IJobManager, JobManager>()
-            .AddScoped<IWorkerManager, WorkerManager>()
-            .AddScoped<IRequestManager, RequestManager>()
-            .AddScoped<IAlphabetManager, AlphabetManager>()
-            .AddScoped<ITaskManager, TaskManager>();
+            .AddSingleton<IJobManager, JobManager>()
+            .AddSingleton<IWorkerManager, WorkerManager>()
+            .AddSingleton<IRequestManager, RequestManager>()
+            .AddSingleton<IAlphabetManager, AlphabetManager>()
+            .AddSingleton<ITaskManager, TaskManager>();
     }
 
     private static IServiceCollection AddStorages(this IServiceCollection services)
@@ -35,13 +36,13 @@ public static class DependencyExtension
         return services
             .AddSingleton<IJobStorage, InMemoryJobStorage>()
             .AddSingleton<IWorkerStorage, InMemoryWorkerStorage>()
-            .AddScoped<IAlphabetStorage, AlphabetStorage>();
+            .AddSingleton<IAlphabetStorage, AlphabetStorage>();
     }
 
     private static IServiceCollection AddClients(this IServiceCollection services)
     {
         return services
-            .AddScoped<IWorkerClient, RestWorkerClient>();
+            .AddSingleton<IWorkerClient, RestWorkerClient>();
     }
 
     private static IServiceCollection AddBackgroundServices(this IServiceCollection services)

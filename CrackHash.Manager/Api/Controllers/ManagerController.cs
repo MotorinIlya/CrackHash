@@ -8,6 +8,7 @@ namespace Api.Controllers;
 [ApiController]
 [Route("api/internal/[controller]")]
 public class ManagerController(
+    ILogger<ManagerController> logger,
     IJobManager jobManager, 
     IWorkerManager workerManager) : ControllerBase
 {
@@ -21,6 +22,7 @@ public class ManagerController(
     [HttpPost("register")]
     public async Task<IActionResult> RegisterWorker([FromBody] WorkerDto dto)
     {
+        logger.LogInformation($"registering worker service with url:{dto.Url}");
         var status = await workerManager.RegisterWorker(dto);
         return status ? Ok() : BadRequest();;
     }

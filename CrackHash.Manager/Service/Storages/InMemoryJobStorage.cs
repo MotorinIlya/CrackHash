@@ -35,15 +35,15 @@ public class InMemoryJobStorage : IJobStorage
         return Task.FromResult(true);
     }
 
-    public Task<bool> DequeueJob(string jobId)
+    public Task<Job?> DequeueJob()
     {
         _jobsQueue.TryDequeue(out var job);
         if (job is null)
         {
-            return Task.FromResult(false);
+            return Task.FromResult<Job?>(null);
         }
         job.JobStatus = Status.Done;
-        return Task.FromResult(true);
+        return Task.FromResult<Job?>(job);
     }
 
     public Task<Job?> PeekJob()
