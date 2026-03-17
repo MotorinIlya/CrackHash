@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  manager: 
+    build: ./CrackHash.Manager/Api/
+    container_name: manager
+    environment:
+      - name=value
+    ports: "${MANAGER_PORT}:${MANAGER_PORT}"
+
+  worker:
+    build: ./CrackManager.Worker/Api/
+    container_name: worker
+    ports: "${WORKER_PORT}:${WORKER_PORT}"
+    depends_on:
+      - manager

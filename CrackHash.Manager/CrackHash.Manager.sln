@@ -1,10 +1,10 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Api", "Api\Api.csproj", "{3BC444DB-4D1D-4C83-A96B-B301F0B31B60}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Manager.Api", "Manager.Api\Manager.Api.csproj", "{3BC444DB-4D1D-4C83-A96B-B301F0B31B60}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Model", "Model\Model.csproj", "{20CCF9E1-3E9A-460B-A8E4-AAA491F45DD5}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Manager.Model", "Manager.Model\Manager.Model.csproj", "{20CCF9E1-3E9A-460B-A8E4-AAA491F45DD5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Service", "Service\Service.csproj", "{0B2B9BFB-589C-4396-ACD0-91BFB2E52920}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Manager.Service", "Manager.Service\Manager.Service.csproj", "{0B2B9BFB-589C-4396-ACD0-91BFB2E52920}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
