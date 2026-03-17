@@ -9,4 +9,5 @@ public interface IJobStorage
     Task<Job?> DequeueJob();
     Task<Job?> PeekJob();
     Task<Job?> GetJob(string jobId);
+    Task<Job?> VerifyJob(string hash, int maxLength);
 }

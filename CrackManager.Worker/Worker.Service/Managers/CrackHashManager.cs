@@ -7,7 +7,10 @@ using Schema = Ru.Nsu.Ccfit.Schema.Crack.Hash.Response.CrackHashWorkerResponse;
 
 namespace Worker.Service.Managers;
 
-public class CrackHashManager(IJobStorage storage, IManagerClient client, IRequestManager manager) : ICrackHashManager
+public class CrackHashManager(
+    IJobStorage storage, 
+    IManagerClient client, 
+    IRequestManager manager) : ICrackHashManager
 {
     private Queue<string> _queue = new(); 
     public async Task CrackHash()

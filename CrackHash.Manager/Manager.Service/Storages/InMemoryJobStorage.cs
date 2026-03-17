@@ -84,4 +84,14 @@ public class InMemoryJobStorage(ILogger<InMemoryJobStorage> logger) : IJobStorag
         logger.LogWarning("Job {JobId} not found", jobId);
         return Task.FromResult<Job?>(null);
     }
+
+    public Task<Job?> VerifyJob(string hash, int maxLength)
+    {
+        foreach (var job in _jobs.Values)
+        {
+            if (job.Hash == hash &&  job.MaxLength == maxLength)
+                return Task.FromResult<Job?>(job);
+        }
+        return Task.FromResult<Job?>(null);
+    }
 }
