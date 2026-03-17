@@ -56,7 +56,6 @@ public static class DependencyExtension
 
     private static IServiceCollection AddIOptions(this IServiceCollection services, IConfiguration configuration)
     {
-        services.Configure<WorkerUrl>(configuration.GetSection("WorkerUrl"));
         return services;
     }
 }

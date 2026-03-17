@@ -1,16 +1,52 @@
-version: '3.8'
-
 services:
   manager: 
-    build: ./CrackHash.Manager/Api/
+    build: 
+      context: ./CrackHash.Manager/
+      dockerfile: Manager.Api/Dockerfile
     container_name: manager
     environment:
-      - name=value
-    ports: "${MANAGER_PORT}:${MANAGER_PORT}"
+      ASPNETCORE_URLS: http://+:${MANAGER_PORT}
+    ports: 
+      - "${MANAGER_PORT}:${MANAGER_PORT}"
 
-  worker:
-    build: ./CrackManager.Worker/Api/
-    container_name: worker
-    ports: "${WORKER_PORT}:${WORKER_PORT}"
+  worker1:
+    build: 
+      context: ./CrackManager.Worker/
+      dockerfile: Worker.Api/Dockerfile
+    container_name: worker1
+    ports: 
+      - "${WORKER1_PORT}:${WORKER1_PORT}"
     depends_on:
       - manager
+    environment:
+      ASPNETCORE_URLS: http://+:${WORKER1_PORT}
+      ManagerUrl__Url: http://manager:${MANAGER_PORT}
+      WorkerUrl__Url: http://worker1:${WORKER1_PORT}
+
+  worker2:
+    build: 
+      context: ./CrackManager.Worker/
+      dockerfile: Worker.Api/Dockerfile
+    container_name: worker2
+    ports: 
+      - "${WORKER2_PORT}:${WORKER2_PORT}"
+    depends_on:
+      - manager
+    environment:
+      ASPNETCORE_URLS: http://+:${WORKER2_PORT}
+      ManagerUrl__Url: http://manager:${MANAGER_PORT}
+      WorkerUrl__Url: http://worker2:${WORKER2_PORT}
+
+  worker3:
+    build: 
+      context: ./CrackManager.Worker/
+      dockerfile: Worker.Api/Dockerfile
+    container_name: worker3
+    ports: 
+      - "${WORKER3_PORT}:${WORKER3_PORT}"
+    depends_on:
+      - manager
+    environment:
+      ASPNETCORE_URLS: http://+:${WORKER3_PORT}
+      ManagerUrl__Url: http://manager:${MANAGER_PORT}
+      WorkerUrl__Url: http://worker3:${WORKER3_PORT}

@@ -1,3 +1,9 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace Worker.Model.Entities;
 
-public record WorkerUrl(string Url);
+public class WorkerUrl
+{
+    [Required]
+    public string Url { get; set; }
+}

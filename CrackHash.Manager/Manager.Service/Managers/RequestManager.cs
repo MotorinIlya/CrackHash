@@ -12,7 +12,7 @@ using Schema = Ru.Nsu.Ccfit.Schema.Crack.Hash.Request;
 
 namespace Manager.Service.Managers;
 
-public class RequestManager(ILogger<RequestManager> logger, IOptions<WorkerUrl> options) : IRequestManager
+public class RequestManager(ILogger<RequestManager> logger) : IRequestManager
 {
     public HttpRequestMessage BuildWorkerMessage(Job job, int part, Collection<string> alphabet, string domain)
     {

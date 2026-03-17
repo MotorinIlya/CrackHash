@@ -45,6 +45,7 @@ public static class DependencyInjection
     private static IServiceCollection AddIOptions(this IServiceCollection services, IConfiguration configuration)
     {
         services.Configure<ManagerUrl>(configuration.GetSection("ManagerUrl"));
+        services.Configure<WorkerUrl>(configuration.GetSection("WorkerUrl"));
         return services;
     }
 }

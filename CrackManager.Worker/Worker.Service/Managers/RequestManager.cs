@@ -32,7 +32,7 @@ public class RequestManager(IOptions<ManagerUrl> options, ILogger<RequestManager
         logger.LogDebug("Building register request for worker URL: {WorkerUrl}", url);
         
         var message = new HttpRequestMessage(HttpMethod.Post, _manager.Url + RegisterRequest);
-        var json = JsonSerializer.Serialize(new WorkerUrl(url));
+        var json = JsonSerializer.Serialize(new WorkerUrl {Url = url});
         message.Content = new StringContent(json, Encoding.UTF8, "application/json");
         
         logger.LogTrace("Register request JSON: {Json}", json);
