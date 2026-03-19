@@ -1,3 +1,4 @@
+using Manager.Model.Entities;
 using Manager.Model.Interfaces.Managers;
 
 namespace Manager.Api.Background;
@@ -21,7 +22,7 @@ public class HealthcheckService(
                     await manager.DeleteWorker(worker);
                 }
             }
-            await Task.Delay(TimeSpan.FromSeconds(10), stoppingToken);
+            await Task.Delay(TimeSpan.FromSeconds(Const.TimeToWaitInSecondsForHealth), stoppingToken);
         }
     }
 }

@@ -1,3 +1,4 @@
+using Manager.Model.Entities;
 using Microsoft.Extensions.Logging;
 using Manager.Model.Interfaces.Managers;
 
@@ -23,7 +24,7 @@ public class QueueService(ITaskManager manager, ILogger<QueueService> logger) : 
                 logger.LogError(ex, "Error in QueueService");
             }
             
-            await Task.Delay(TimeSpan.FromSeconds(5), stoppingToken);
+            await Task.Delay(TimeSpan.FromSeconds(Const.TimeToWaitInSecondsForQueue), stoppingToken);
         }
         
         logger.LogInformation("QueueService stopped");
