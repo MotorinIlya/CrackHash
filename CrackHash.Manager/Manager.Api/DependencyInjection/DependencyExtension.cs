@@ -1,11 +1,13 @@
 using Manager.Api.Background;
-using Manager.Model.Entities;
+using Manager.Infrastructure;
 using Manager.Model.Interfaces.Clients;
 using Manager.Model.Interfaces.Managers;
 using Manager.Model.Interfaces.Storages;
 using Manager.Service.Clients;
 using Manager.Service.Managers;
 using Manager.Service.Storages;
+using Microsoft.Extensions.Options;
+using RabbitMQ.Client;
 
 namespace Manager.Api.DependencyInjection;
 
@@ -56,6 +58,11 @@ public static class DependencyExtension
 
     private static IServiceCollection AddIOptions(this IServiceCollection services, IConfiguration configuration)
     {
-        return services;
+        return services.Configure<RabbitMqSettings>(configuration.GetSection("RabbitMQ"));
     }
+
+    // private static IServiceCollection AddMessageBroker(this IServiceCollection services, IConfiguration configuration)
+    // {
+    //     var settings = services.BuildServiceProvider().GetRequiredService<IOptions<RabbitMqSettings>>().Value;
+    // }
 }
